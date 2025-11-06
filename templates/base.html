@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🧠 Brain Health Analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS (optional) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-700 text-white shadow-lg">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+      <a href="{{ url_for('app_routes.dashboard') }}" class="text-2xl font-bold">🧠 BrainCare</a>
+      <ul class="flex space-x-6">
+        <li><a href="{{ url_for('app_routes.dashboard') }}" class="hover:text-yellow-300 transition">Dashboard</a></li>
+        <li><a href="{{ url_for('app_routes.predict_page') }}" class="hover:text-yellow-300 transition">Predict</a></li>
+        <li><a href="{{ url_for('app_routes.logout') }}" class="hover:text-yellow-300 transition">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  <div class="container mx-auto px-6 py-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mb-4 p-4 rounded-lg 
+             {% if category == 'success' %} bg-green-100 text-green-800 
+             {% elif category == 'danger' %} bg-red-100 text-red-800 
+             {% elif category == 'warning' %} bg-yellow-100 text-yellow-800 
+             {% else %} bg-blue-100 text-blue-800 {% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-6 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-700 text-white text-center py-4 mt-auto shadow-inner">
+    <p>© 2025 BrainCare System | Powered by Flask + Tailwind CSS</p>
+  </footer>
+
+</body>
+</html>

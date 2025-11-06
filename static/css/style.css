@@ -1,0 +1,57 @@
+/* Custom global styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Buttons */
+  button, .btn {
+    transition: all 0.2s ease-in-out;
+  }
+  button:hover, .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Cards */
+  .card {
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    transition: transform 0.2s ease-in-out;
+  }
+  .card:hover {
+    transform: scale(1.02);
+  }
+  
+  /* Table */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th, td {
+    padding: 12px;
+    text-align: left;
+  }
+  th {
+    background: #2563eb; /* blue-600 */
+    color: white;
+  }
+  tr:nth-child(even) {
+    background: #f9fafb;
+  }
+  
+  /* Form Inputs */
+  input, select, textarea {
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37,99,235,0.4);
+  }
+  

@@ -1,0 +1,37 @@
+from extensions import db
+from datetime import datetime
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(50), unique=True, nullable=False)
+    email = db.Column(db.String(100), unique=True, nullable=False)
+    password = db.Column(db.String(200), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class Patient(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    full_name = db.Column(db.String(100), nullable=False)
+    gender = db.Column(db.String(10))
+    dob = db.Column(db.Date)
+    age = db.Column(db.Integer)
+    blood_group = db.Column(db.String(10))
+    phone = db.Column(db.String(20))
+    email = db.Column(db.String(100))
+    address = db.Column(db.String(200))
+    bp_systolic = db.Column(db.Integer)
+    bp_diastolic = db.Column(db.Integer)
+    marital_status = db.Column(db.String(20))
+    national_id = db.Column(db.String(50))
+    emergency_contact = db.Column(db.String(50))
+    medical_history = db.Column(db.String(200))
+    current_medications = db.Column(db.String(200))
+    allergies = db.Column(db.String(200))
+    ongoing_treatments = db.Column(db.String(200))
+    family_history = db.Column(db.String(200))
+    immunization_history = db.Column(db.String(200))
+    lifestyle_info = db.Column(db.String(200))
+    mri_file = db.Column(db.String(200))
+    predicted_age = db.Column(db.Float)
+    predicted_disease = db.Column(db.String(100))
+    disease_confidence = db.Column(db.Float)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto bg-white shadow-xl rounded-2xl p-8">
+    <h1 class="text-4xl font-bold text-blue-700 text-center mb-6">Prediction Result</h1>
+
+    <!-- Patient Info -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div><strong>Full Name:</strong> {{ patient.full_name }}</div>
+        <div><strong>Gender:</strong> {{ patient.gender }}</div>
+        <div><strong>Date of Birth:</strong> {{ patient.dob or 'N/A' }}</div>
+        <div><strong>Age:</strong> {{ patient.age }} years</div>
+        <div><strong>Blood Group:</strong> {{ patient.blood_group or 'N/A' }}</div>
+        <div><strong>Phone:</strong> {{ patient.phone or 'N/A' }}</div>
+        <div><strong>Email:</strong> {{ patient.email or 'N/A' }}</div>
+        <div><strong>Address:</strong> {{ patient.address or 'N/A' }}</div>
+    </div>
+
+    <!-- Medical Info -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div><strong>BP Systolic:</strong> {{ patient.bp_systolic or 'N/A' }}</div>
+        <div><strong>BP Diastolic:</strong> {{ patient.bp_diastolic or 'N/A' }}</div>
+        <div><strong>Marital Status:</strong> {{ patient.marital_status or 'N/A' }}</div>
+        <div><strong>National ID:</strong> {{ patient.national_id or 'N/A' }}</div>
+        <div><strong>Emergency Contact:</strong> {{ patient.emergency_contact or 'N/A' }}</div>
+        <div><strong>Medical History:</strong> {{ patient.medical_history or 'N/A' }}</div>
+        <div><strong>Current Medications:</strong> {{ patient.current_medications or 'N/A' }}</div>
+        <div><strong>Allergies:</strong> {{ patient.allergies or 'N/A' }}</div>
+    </div>
+
+    <!-- Lifestyle & Treatments -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div><strong>Ongoing Treatments:</strong> {{ patient.ongoing_treatments or 'N/A' }}</div>
+        <div><strong>Family History:</strong> {{ patient.family_history or 'N/A' }}</div>
+        <div><strong>Immunization History:</strong> {{ patient.immunization_history or 'N/A' }}</div>
+        <div><strong>Lifestyle Info:</strong> {{ patient.lifestyle_info or 'N/A' }}</div>
+    </div>
+
+    <!-- MRI Scan -->
+    <div class="mb-6">
+        <strong>MRI Scan:</strong>
+        <div class="mt-2">
+            <img src="{{ image_url }}" alt="MRI Scan" class="w-full rounded-xl shadow-lg">
+        </div>
+    </div>
+
+    <!-- Predictions -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-semibold text-blue-700 mb-2">Predictions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div><strong>Predicted Age:</strong> {{ patient.predicted_age }} years</div>
+            <div>
+                <strong>Age Confidence:</strong>
+                {% if patient.age_confidence is not none %}{{ patient.age_confidence }}%{% else %}N/A{% endif %}
+            </div>
+            <div><strong>Predicted Disease:</strong> {{ patient.predicted_disease }}</div>
+            <div>
+                <strong>Disease Confidence:</strong>
+                {% if patient.disease_confidence is not none %}{{ patient.disease_confidence }}%{% else %}N/A{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Suggestions -->
+    <div class="mb-6 bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-400">
+        <h2 class="text-2xl font-semibold text-yellow-700 mb-2">Suggestions & Recommendations</h2>
+        <pre class="whitespace-pre-wrap text-gray-800">{{ suggestions }}</pre>
+    </div>
+
+    <!-- Print & Back Buttons -->
+    <div class="flex justify-center mt-6 space-x-4">
+        <button onclick="window.print()" class="px-6 py-3 bg-green-600 text-white rounded-xl shadow hover:bg-green-700 transition">Print Result</button>
+        <a href="{{ url_for('app_routes.dashboard') }}" class="px-6 py-3 bg-blue-600 text-white rounded-xl shadow hover:bg-blue-700 transition">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-blue-700">Patient Dashboard</h1>
+        <a href="{{ url_for('app_routes.logout') }}" class="px-4 py-2 bg-red-600 text-white rounded-lg shadow hover:bg-red-700 transition">Logout</a>
+    </div>
+
+    <!-- Table Container -->
+    <div class="overflow-x-auto bg-white shadow-xl rounded-2xl">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-blue-100">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Appointment</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Name</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Age</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Predicted Age</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Predicted Disease</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Disease Confidence</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for patient in patients %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 text-sm text-gray-800">{{ patient.appointment_no }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-800">{{ patient.full_name }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-800">{{ patient.age }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-800">{{ patient.predicted_age }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-800">{{ patient.predicted_disease }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-800">{{ patient.disease_confidence }}%</td>
+                    <td class="px-6 py-4 text-sm text-gray-800">
+                        <a href="{{ url_for('app_routes.uploaded_file', filename=patient.mri_file) }}" target="_blank"
+                           class="px-3 py-1 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition">View MRI</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="px-6 py-4 text-center text-gray-500">No patients found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Add Patient Button -->
+    <div class="mt-6 flex justify-end">
+        <a href="{{ url_for('app_routes.predict_page') }}" 
+           class="px-6 py-3 bg-green-600 text-white rounded-xl shadow hover:bg-green-700 transition">
+           Add New Patient
+        </a>
+    </div>
+</div>
+{% endblock %}

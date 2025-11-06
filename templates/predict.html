@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white shadow-xl rounded-2xl p-8 max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold text-blue-700 text-center mb-6">Brain Health Prediction</h1>
+
+    <form action="{{ url_for('app_routes.predict_page') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <!-- Patient Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <input type="text" name="full_name" placeholder="Full Name" required class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="gender" placeholder="Gender (M/F)" required class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="date" name="dob" placeholder="Date of Birth" required class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="number" name="age" placeholder="Age" required class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="blood_group" placeholder="Blood Group" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="phone" placeholder="Phone" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="email" name="email" placeholder="Email" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="address" placeholder="Address" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <!-- Medical Info -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <input type="number" name="bp_systolic" placeholder="BP Systolic" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="number" name="bp_diastolic" placeholder="BP Diastolic" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="marital_status" placeholder="Marital Status" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="national_id" placeholder="National ID" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="emergency_contact" placeholder="Emergency Contact" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="medical_history" placeholder="Medical History" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="current_medications" placeholder="Current Medications" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="allergies" placeholder="Allergies" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <!-- Lifestyle & Treatments -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <input type="text" name="ongoing_treatments" placeholder="Ongoing Treatments" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="family_history" placeholder="Family History" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="immunization_history" placeholder="Immunization History" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="lifestyle_info" placeholder="Lifestyle Info" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <!-- MRI Upload -->
+        <div>
+            <label class="block text-gray-700 font-medium mb-2">Upload MRI Scan:</label>
+            <input type="file" name="mri_file" accept="image/*" required class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <!-- Submit -->
+        <div class="flex justify-center">
+            <button type="submit" class="px-8 py-3 bg-blue-600 text-white rounded-xl shadow hover:bg-blue-700 transition">Predict</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
